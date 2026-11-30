@@ -1,18 +1,17 @@
-<?php use function App\Soporte\e; ?>
+<?php
+
+use function App\Soporte\e; ?>
 <h2>Catálogo</h2>
 
-<!--Enviar preferencias mediante POST-->
 <form method="post" action="preferencias.php">
     <label for="tema">Tema</label>
-    <select name="tema" id="tema">
+    <select id="tema" name="tema">
         <option value="claro">Claro</option>
-        <option value="oscuro" <?= $tema === 'oscuro' ? 'selected' : ''?>>Oscuro</option>
+        <option value="oscuro" <?= $tema === 'oscuro' ? 'selected' : '' ?>>Oscuro</option>
     </select>
     <button>Guardar tema</button>
 </form>
 
-
-<!--Enviar espaciado mediante POST-->
 <form method="post" action="preferencias.php">
     <label for="densidad">Espaciado del catálogo</label>
     <select id="densidad" name="densidad">
@@ -35,6 +34,19 @@
     <ul class="libros">
         <?php foreach ($libros as $libro): ?>
             <li><?= e($libro->titulo) ?></li>
+            <?php if (in_array($libro->id, $favoritos, true)): ?>
+                <p>Favorito</p>
+                <form method="post" action="add-favs.php">
+                    <input type="hidden" name='id' value="<?= $libro->id ?>">
+                    <button>Quitar favoritos</button>
+                </form>
+            <?php else: ?>
+                <p>No favorito</p>
+                <form method="post" action="add-favs.php">
+                    <input type="hidden" name='id' value="<?= $libro->id ?>">
+                    <button>Añadir a favoritos</button>
+                </form>
+            <?php endif; ?>
         <?php endforeach; ?>
     </ul>
 <?php endif; ?>
