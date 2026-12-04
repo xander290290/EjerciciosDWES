@@ -1,0 +1,26 @@
+[
+    {
+        "id": 7,
+        "titulo": "Dune"
+    },
+    {
+        "id": 42,
+        "titulo": "El hobbit"
+    },
+    {
+        "id": 58,
+        "titulo": "Solaris"
+    },
+    {
+        "id": 59,
+        "titulo": "Mistborn"
+    },
+    {
+        "id": 60,
+        "eliminado": true
+    },
+    {
+        "id": 61,
+        "eliminado": true
+    }
+]

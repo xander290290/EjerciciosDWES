@@ -1,0 +1,39 @@
+Biblioteca de aula · DWES UT5 · Prácticas 01 y 02
+
+Los comentarios del código llevan el prefijo de la práctica:
+    [P1-PASO N] -> UT5_01 PostgreSQL y primera consulta con PDO  (guía: ../UT5_01_Guia_resumen.pdf)
+    [P2-PASO N] -> UT5_02 Repositorios y CRUD con PDO            (guía: ../UT5_02_Guia_resumen.pdf)
+La práctica 2 continúa sobre lo hecho en la 1 (misma base, mismo .env, misma conexión).
+
+=== PRÁCTICA 1 · PostgreSQL en Docker + primera consulta ===
+    [P1-PASO 7]  Copy-Item .env.example .env   y escribe una contraseña en DB_PASSWORD
+    [P1-PASO 3]  docker compose up -d --wait
+                 docker compose ps                 (postgres debe aparecer healthy)
+    [P1-PASO 5]  docker compose exec postgres psql -U aula -d datos
+    [P1-PASO 6]  php -m | Select-String '^pdo_pgsql$'   (si no sale: extension=pdo_pgsql en php.ini)
+                 composer install
+    [P1-PASO 10] php bin/consultar.php 7   |  99   |  0
+
+    composer.json (JSON no admite comentarios) [P1-PASO 6]:
+        ext-pdo / ext-pdo_pgsql -> Composer comprueba que PHP tenga esas extensiones.
+        vlucas/phpdotenv        -> carga las variables del archivo .env.
+        psr-4 "App\\": "src/"   -> App\Connection\ConnectionFactory = src/Connection/ConnectionFactory.php
+
+=== PRÁCTICA 2 · Repositorios y CRUD ===
+    [P2-PASO 2] Las tablas libros/autores/generos/prestamos se crean con
+                database/inicio/libros_crud.sql la primera vez que arranca el volumen.
+                Si ya tenías el volumen de la práctica 1:
+                    docker compose exec postgres psql -U aula -d datos
+                    \i /docker-entrypoint-initdb.d/libros_crud.sql
+    [P2-PASO 1] php bin/ficha.php 7     (repositorio -> FichaLibro o null)
+    [P2-PASO 3] php bin/lecturas.php    (query, prepare, fetch, fetchAll, FETCH_KEY_PAIR)
+    [P2-PASO 4] php bin/crud.php        (guardar, actualizar, eliminar + rollBack)
+    [P2-PASO 5] Web: los libros ya vienen de PostgreSQL
+                php -S 127.0.0.1:8000 -t public   ->  http://127.0.0.1:8000/
+                juan@correo.com / 12345678 (ROLE_ADMIN: Gestión, editar, eliminar)
+                pepe@correo.com / 12345678 (ROLE_USER)
+                Los usuarios siguen en var/usuarios.json. var/libros.json queda solo como
+                referencia de la UT4 (la web ya no lo usa).
+
+[P1-PASO 13] docker compose stop / down conservan el volumen "datos".
+             docker compose down -v BORRA el volumen (se reinicializa desde database/inicio).
