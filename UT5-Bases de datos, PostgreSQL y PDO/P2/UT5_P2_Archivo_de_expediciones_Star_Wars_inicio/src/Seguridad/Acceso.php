@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Archivo\Seguridad;
 
 use Archivo\Soporte\Vista;
+use Archivo\Seguridad\Sesion;
 
 final class Acceso
 {
-    public static function exigirSesion(): bool
+    public static function consultar(): bool
     {
         if (Sesion::rol() === null) {
             Vista::redirigir('/sesion.php');
@@ -18,22 +19,17 @@ final class Acceso
         return true;
     }
 
-    public static function exigirGestor(): bool
+    public static function gestionar(): bool
     {
-        if (!self::exigirSesion()) {
+        if (!self::consultar()) {
             return false;
         }
 
-        if (!self::esGestor()) {
-            Vista::error(403, 'Esta operación está reservada a la cuenta de gestión.');
+        if (Sesion::rol() !== Sesion::GESTOR) {
+            Vista::error(403, 'Solo para usuarios gestores.');
             return false;
         }
 
         return true;
-    }
-
-    public static function esGestor(): bool
-    {
-        return Sesion::rol() === Sesion::GESTOR;
     }
 }
