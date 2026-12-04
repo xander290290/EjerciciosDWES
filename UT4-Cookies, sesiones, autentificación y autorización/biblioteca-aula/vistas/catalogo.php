@@ -1,8 +1,5 @@
-<?php
-
-use function App\Soporte\e; ?>
+<?php use function App\Soporte\e; ?>
 <h2>Catálogo</h2>
-
 <form method="post" action="preferencias.php">
     <label for="tema">Tema</label>
     <select id="tema" name="tema">
@@ -16,8 +13,7 @@ use function App\Soporte\e; ?>
     <label for="densidad">Espaciado del catálogo</label>
     <select id="densidad" name="densidad">
         <option value="normal">Normal</option>
-        <option value="compacta"
-            <?= $densidad === 'compacta' ? 'selected' : '' ?>>Compacto</option>
+        <option value="compacta" <?= $densidad === 'compacta' ? 'selected' : '' ?>>Compacto</option>
     </select>
     <button>Guardar espaciado</button>
 </form>
@@ -33,20 +29,27 @@ use function App\Soporte\e; ?>
 <?php else: ?>
     <ul class="libros">
         <?php foreach ($libros as $libro): ?>
-            <li><?= e($libro->titulo) ?></li>
-            <?php if (in_array($libro->id, $favoritos, true)): ?>
-                <p>Favorito</p>
-                <form method="post" action="add-favs.php">
-                    <input type="hidden" name='id' value="<?= $libro->id ?>">
-                    <button>Quitar favoritos</button>
-                </form>
-            <?php else: ?>
-                <p>No favorito</p>
-                <form method="post" action="add-favs.php">
-                    <input type="hidden" name='id' value="<?= $libro->id ?>">
-                    <button>Añadir a favoritos</button>
-                </form>
-            <?php endif; ?>
+            <li><?= e($libro->titulo) ?>
+                <?php if (in_array($libro->id, $favoritos, true)): ?>
+                    <p>Favorito</p>
+                    <form method="post" action="add-favs.php">
+                        <input type="hidden" name="id" value="<?= $libro->id ?>">
+                        <button>Quitar favoritos</button>
+                    </form>
+                <?php else: ?>
+                    <p>No favorito</p>
+                    <form method="post" action="add-favs.php">
+                        <input type="hidden" name="id" value="<?= $libro->id ?>">
+                        <button>Añadir a favoritos</button>
+                    </form>
+                <?php endif; ?>
+                <?php if ($usuarioActual?->puedeGestionarLibros()): ?>
+                    <form method="post" action="libro-eliminar.php">
+                        <input type="hidden" name="id" value="<?= $libro->id ?>">
+                        <button type="submit">Eliminar</button>
+                    </form>
+                <?php endif; ?>
+            </li>
         <?php endforeach; ?>
     </ul>
 <?php endif; ?>

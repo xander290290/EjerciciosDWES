@@ -1,9 +1,21 @@
-Biblioteca de aula · DWES UT4
+Biblioteca de aula · DWES UT4 (versión completa y comentada)
 
 Abre una terminal en la carpeta que contiene composer.json.
-Ejecuta composer dump-autoload
+Ejecuta composer install
+    (si tu PHP no tiene activada la extensión pdo_pgsql y solo quieres la web:
+     composer install --ignore-platform-req=ext-pdo_pgsql)
 Ejecuta php -S 127.0.0.1:8000 -t public
 Abre http://127.0.0.1:8000/
 
-Requiere PHP 8.1 o superior y Composer. La carpeta var pertenece a tu copia y
-debe permitir escritura. Detén el servidor con Ctrl+C.
+Usuarios de prueba (var/usuarios.json):
+    juan@correo.com / 12345678  -> ROLE_ADMIN (ve Gestión y puede eliminar libros)
+    pepe@correo.com / 12345678  -> ROLE_USER
+
+Base de datos (opcional, F13 - anticipo de la UT5):
+    1. Copia .env.example como .env
+    2. docker compose up -d
+    3. php bin/consultar.php 7
+
+Los comentarios [Fx.y] del código remiten a la guía PDF (Guia-biblioteca-aula.pdf).
+Requiere PHP 8.1 o superior y Composer. La carpeta var debe permitir
+escritura. Detén el servidor con Ctrl+C.

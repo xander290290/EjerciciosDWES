@@ -16,12 +16,14 @@ final class RegistroControlador extends Controlador
     {
         $error = null;
         if (soloMetodos(['GET', 'POST']) === 'POST') {
+
             $nombre = is_string($_POST['nombre'] ?? null) ? trim($_POST['nombre']) : '';
             $email = is_string($_POST['email'] ?? null) ? trim($_POST['email']) : '';
             $clave = $_POST['clave'] ?? null;
             if (
                 $nombre === ''
                 || filter_var($email, FILTER_VALIDATE_EMAIL) === false
+
                 || !is_string($clave) || strlen($clave) < 8 || strlen($clave) > 64
             ) {
                 $error = 'Error en nombre, correo o contraseña';

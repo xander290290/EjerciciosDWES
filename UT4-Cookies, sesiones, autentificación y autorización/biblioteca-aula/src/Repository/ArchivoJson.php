@@ -2,7 +2,6 @@
 declare(strict_types=1);
 namespace App\Repository;
 
-// Mecánica de archivo proporcionada. El repositorio decide el esquema de Usuario.
 final class ArchivoJson
 {
     public function __construct(private string $ruta) {}

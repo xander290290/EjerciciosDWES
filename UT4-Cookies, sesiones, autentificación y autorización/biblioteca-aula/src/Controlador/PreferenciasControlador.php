@@ -11,9 +11,11 @@ final class PreferenciasControlador extends Controlador
 {
     public function guardar(): void
     {
+
         soloMetodos(['POST']);
         $tema = $_POST['tema'] ?? null;
         $densidad = $_POST['densidad'] ?? null;
+
         if (in_array($tema, ['claro', 'oscuro'], true)) {
             $this->guardarCookie('tema', $tema);
             redirigir('index.php');
@@ -22,10 +24,10 @@ final class PreferenciasControlador extends Controlador
             $this->guardarCookie('densidad', $densidad);
             redirigir('index.php');
         }
+
         http_response_code(400);
         exit('Preferencia no válida');
     }
-
 
     private function guardarCookie(
         string $nombre,

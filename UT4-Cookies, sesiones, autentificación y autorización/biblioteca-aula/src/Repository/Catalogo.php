@@ -3,12 +3,10 @@ declare(strict_types=1);
 namespace App\Repository;
 use App\Model\Libro;
 
-// Persistencia proporcionada para el servidor local de aula con un único escritor.
 final class Catalogo
 {
     public function __construct(private ArchivoJson $archivo) {}
 
-    /** @return list<Libro> */
     public function todos(): array
     {
         $libros = [];

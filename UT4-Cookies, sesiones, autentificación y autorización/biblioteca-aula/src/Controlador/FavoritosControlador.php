@@ -14,27 +14,26 @@ final class FavoritosControlador extends Controlador
         soloMetodos(['POST']);
 
         $entrada = $_POST['id'] ?? null;
-        // Validar la entrada
         $id = is_string($entrada) ?
             filter_var($entrada, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]])
             : false;
         if ($id === false) {
-            http_response_code(400);
+            http_response_code(400);  
             exit;
         }
 
-        if ($this->app['catalogo']->buscarPorId($id) === null) {
-            http_response_code(404);
+        if ($this->app['libros']->buscarPorId($id) === null) {
+            http_response_code(404);  
             exit;
         }
 
         $favoritos = $_SESSION['favoritos'] ?? [];
-        if (!in_array($id, $favoritos, true)) {
+        $posicion = array_search($id, $favoritos, true);
+        if ($posicion === false) {
             $favoritos[] = $id;
-            $_SESSION['flash'] = 'Libro añadido a favoritos';
+            $_SESSION['flash'] = 'Libro añadido a favoritos';  
         } else {
-            $key = array_search($id, $favoritos, true);
-            unset($favoritos[$key]);
+            unset($favoritos[$posicion]);
         }
 
         $_SESSION['favoritos'] = $favoritos;

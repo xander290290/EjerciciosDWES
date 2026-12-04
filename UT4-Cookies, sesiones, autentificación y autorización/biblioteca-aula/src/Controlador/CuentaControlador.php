@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Controlador;
 
-use App\Controlador\Controlador;
-
 use function App\Soporte\soloMetodos;
 
 final class CuentaControlador extends Controlador
