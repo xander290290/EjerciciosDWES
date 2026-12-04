@@ -2,11 +2,11 @@ services:
   postgres:
     image: postgres:18
     environment:
-      POSTGRES_DB: archivo_expediciones
-      POSTGRES_USER: archivo
-      POSTGRES_PASSWORD: archivo_local
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "127.0.0.1:5546:5432"
+      - "127.0.0.1:5546:${POSTGRES_PORT}"
     volumes:
       - datos_archivo_expediciones:/var/lib/postgresql
       - ./database/inicio:/docker-entrypoint-initdb.d:ro
