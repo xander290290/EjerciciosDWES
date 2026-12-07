@@ -1,5 +1,4 @@
 <?php
-
 function mostrarMixed (mixed $valor): string 
 {
     if (is_bool($valor)) {
@@ -7,6 +6,5 @@ function mostrarMixed (mixed $valor): string
     }
     return (string) $valor;
 }
-
 echo (mostrarMixed(true)) . PHP_EOL;
 var_dump (mostrarMixed(23)) . PHP_EOL;

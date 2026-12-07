@@ -1,6 +1,5 @@
 <?php
 require_once __DIR__ . '/Ej38-42-Datos.php';
-
 $objetosLibro = array_map(
     fn (array $a) =>
     new Libro(
@@ -13,7 +12,7 @@ $objetosLibro = array_map(
 );
 foreach($objetosLibro as $libro) {
     echo ' id: ' . $libro->id
-    . ' título: ' . $libro->titulo
-    . ' páginas: ' . $libro->paginas
+    . ' tÃ­tulo: ' . $libro->titulo
+    . ' pÃ¡ginas: ' . $libro->paginas
     . ' disponible: ' . ($libro->disponible? 'Disponible' : 'No disponible') . PHP_EOL;
 }       

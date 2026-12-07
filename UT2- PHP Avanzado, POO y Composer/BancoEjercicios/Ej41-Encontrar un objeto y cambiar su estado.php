@@ -1,7 +1,5 @@
 <?php
-//Metodos añadidos al archivo que contiene la clase Libro
 require_once __DIR__ . '/Ej38-Convertir registros en objetos.php';
-
 function filtrar (array $array) {
     return array_filter($array,
         fn (Libro $l): bool =>
@@ -13,15 +11,14 @@ $objeto10 = array_find($disponibles,
     fn (Libro $l): bool =>
     $l->id === 10
 );
-print_r($disponibles);//Muestro los disponibles
+print_r($disponibles);
 if (!empty($objeto10)){
     $objeto10->prestar();
-    echo ($objeto10->disponible? 'true' : 'false') . PHP_EOL; //Muestro texto porque el 0 no me aparecia
+    echo ($objeto10->disponible? 'true' : 'false') . PHP_EOL; 
 }
-echo $objetosLibro[0]->disponible? 'true' : 'false' . PHP_EOL;//Valor disponible dentro de la coleccion completa
-$disponibles = filtrar($disponibles); //Filtro con el valor del objeto cambiado
-print_r($disponibles); //Lista actualizada
-//Tienen la misma referencia porque no se crea otro objeto diferente, sino que apuntan a la misma direccion en la memoria
+echo $objetosLibro[0]->disponible? 'true' : 'false' . PHP_EOL;
+$disponibles = filtrar($disponibles); 
+print_r($disponibles); 
 $objeto99 = array_find($disponibles,
     fn (Libro $l): bool =>
     $l->id === 99

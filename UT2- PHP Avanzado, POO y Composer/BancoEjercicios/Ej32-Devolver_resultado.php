@@ -4,16 +4,12 @@ final class Libro{
         public string $titulo = 'Dune',
         public int $paginas = 412
     ){}
-
-    public function ficha() : string { #Este método retorna string asi que debe usar return para ello
+    public function ficha() : string {
         return $this->titulo . ' - ' . $this->paginas;
     }
-
-    public function mostrarFicha() : void { #Este método es void, por lo que puede usar echo sin tener que retornar nada
+    public function mostrarFicha() : void {
         echo $this->ficha();
     }
 };
-
 $libro = new Libro();
-
 $libro->mostrarFicha();

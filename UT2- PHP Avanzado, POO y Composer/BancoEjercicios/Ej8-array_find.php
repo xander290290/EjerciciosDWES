@@ -1,5 +1,4 @@
 <?php
-
 $libros = [
     [
         'id' => 1,
@@ -20,13 +19,11 @@ $libros = [
         'titulo' => 'El nombre del viento',
         'paginas' => 476,
         'autor' => 'Patrick Rothfuss',
-        'editorial' => 'Plaza & Janés'
+        'editorial' => 'Plaza & JanÃ©s'
     ]
 ];
-
 $libro = array_find(
     $libros,
     fn (array $l): bool => $l['id'] === 2
 );
-
-print_r($libro); //Solo muestra el primer elemento que cumple la condicion
+print_r($libro); 
