@@ -1,8 +1,6 @@
 <?php
 require_once __DIR__ . '/Ej38-Convertir registros en objetos.php';
-
-$busqueda = ' DRá';
-
+$busqueda = ' DRÃ¡';
 $arrayFiltrado = array_filter($objetosLibro,
     fn (Libro $l): bool =>
     str_contains(
@@ -10,13 +8,11 @@ $arrayFiltrado = array_filter($objetosLibro,
         mb_strtolower(trim($busqueda), 'UTF-8')
     )
 );
-
 $etiqueta = array_map(
     fn (Libro $l): string =>
-    $l->titulo . ' - ' . $l->paginas . ' páginas',
+    $l->titulo . ' - ' . $l->paginas . ' pÃ¡ginas',
     $arrayFiltrado
 );
-
 if (empty($etiqueta)){
     echo 'Sin resultados';
 } else {

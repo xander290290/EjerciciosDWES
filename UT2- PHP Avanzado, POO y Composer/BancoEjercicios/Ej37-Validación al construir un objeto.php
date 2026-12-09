@@ -11,7 +11,6 @@ final class Libro {
         }
     }
 }
-
 $libro = new Libro('Dune', 412);
 try {
     $libro2 = new Libro('',100);
@@ -25,5 +24,3 @@ try {
 }
 $libro->paginas = 0;
 echo 'Paginas de libro: ' . $libro->paginas;
-
-//Validar al construir no impide que despues de construir modifique la variable a mi gusto sin tener en cuenta la norma

@@ -1,0 +1,11 @@
+{
+    "autoload": {
+        "psr-4": {
+            "App\\": "src/"
+        }
+    },
+    "scripts": {
+        "catalogo": "@php public/index.php",
+        "resumen": "@php public/resumen.php"
+    }
+}

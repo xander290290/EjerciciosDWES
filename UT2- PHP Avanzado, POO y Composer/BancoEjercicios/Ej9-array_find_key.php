@@ -1,5 +1,4 @@
 <?php
-
 $libros = [
     [
     'titulo' => 'El mar de los monstruos',
@@ -14,11 +13,8 @@ $libros = [
     'ejemplares' => 0
     ]
 ];
-
 $libro = array_find_key(
     $libros,
     fn (array $l): bool => $l['ejemplares'] === 0
 );
-
-print_r($libro); //Solo muestra el primer elemento que cumple la condicion
-
+print_r($libro); 

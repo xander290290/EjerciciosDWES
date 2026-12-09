@@ -26,12 +26,12 @@ function seleccionarDesdeEntrada(array $libros, mixed $entrada): array {
             if (!empty($titulos)){
                 print_r($titulos);
             }
-            echo ($algunLibroMas400? 'Hay libros con mas de 400 páginas' . PHP_EOL : 'No hay libros con mas de 400 páginas' . PHP_EOL);
-            echo ($todasPositivas? 'Todos los libros tienen páginas positivas' : 'No todos los titulos tienen páginas positivas');
+            echo ($algunLibroMas400? 'Hay libros con mas de 400 pÃ¡ginas' . PHP_EOL : 'No hay libros con mas de 400 pÃ¡ginas' . PHP_EOL);
+            echo ($todasPositivas? 'Todos los libros tienen pÃ¡ginas positivas' : 'No todos los titulos tienen pÃ¡ginas positivas');
             return $filtrado;
         }    
     }
-    echo 'entrada no válida';
+    echo 'entrada no vÃ¡lida';
     return [];
 }
 seleccionarDesdeEntrada($objetosLibro, '500');
@@ -39,4 +39,3 @@ seleccionarDesdeEntrada($objetosLibro, '0');
 seleccionarDesdeEntrada($objetosLibro, 'abc');
 seleccionarDesdeEntrada($objetosLibro, ['500']);
 seleccionarDesdeEntrada($objetosLibro, '100');
-//Si comvirtieramos directamente a (int) estariamos convirtiendo a ciegas, por ejemplo un texto a su numeración en ASCII
