@@ -6,7 +6,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "127.0.0.1:5546:${POSTGRES_PORT}"
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5546}:${POSTGRES_PORT}"
     volumes:
       - datos_archivo_expediciones:/var/lib/postgresql
       - ./database/inicio:/docker-entrypoint-initdb.d:ro

@@ -9,6 +9,21 @@ use Archivo\Seguridad\Sesion;
 
 final class Acceso
 {
+    public static function exigirSesion(): bool
+    {
+        return self::consultar();
+    }
+
+    public static function exigirGestor(): bool
+    {
+        return self::gestionar();
+    }
+
+    public static function esGestor(): bool
+    {
+        return Sesion::rol() === Sesion::GESTOR;
+    }
+
     public static function consultar(): bool
     {
         if (Sesion::rol() === null) {
