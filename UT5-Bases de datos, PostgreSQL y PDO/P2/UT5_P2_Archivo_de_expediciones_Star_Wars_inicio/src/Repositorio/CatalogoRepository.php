@@ -9,8 +9,7 @@ use PDO;
 final class CatalogoRepository
 {
     public function __construct(private readonly PDO $pdo)
-    {
-    }
+    {}
 
     public function planetas(): array
     {
@@ -31,9 +30,9 @@ final class CatalogoRepository
     {
         return $this->pares(
             "SELECT b.id, b.nombre || ' (' || p.nombre || ')'
-               FROM bases b
-               JOIN planetas p ON p.id = b.planeta_id
-              ORDER BY b.id"
+            FROM bases b
+            JOIN planetas p ON p.id = b.planeta_id
+            ORDER BY b.id"
         );
     }
 
