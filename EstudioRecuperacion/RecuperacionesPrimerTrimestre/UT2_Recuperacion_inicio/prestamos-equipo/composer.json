@@ -1,0 +1,9 @@
+{
+    "name": "dwes/prestamos-equipo",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Prestamos\\": "src/"
+        }
+    }
+}

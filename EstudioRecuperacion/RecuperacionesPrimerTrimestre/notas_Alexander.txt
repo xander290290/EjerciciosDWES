@@ -1,0 +1,102 @@
+NOTAS DE RECUPERACIÓN - ALEXANDER
+Desarrollo Web en Entorno Servidor - 2.º DAW - Curso 2026/2027
+
+RESUMEN
+-------
+UT1  Agenda de talleres               1,40 / 10   Suspenso
+UT2  Préstamos de equipo              3,75 / 10   Suspenso
+UT4  Preferencias y rutas guardadas   0,00 / 10   Suspenso
+
+CRITERIO
+--------
+Nota orientativa. La puntuación de cada bloque es la del enunciado. El
+enunciado no reparte los puntos dentro de cada bloque, así que ese reparto
+es una estimación.
+
+UT1 y UT2 tienen un error de sintaxis que impide ejecutar el programa
+entregado. Se ha dado puntuación parcial al código correcto, revisado y
+probado aparte. Si el criterio fuera que un proyecto que no se ejecuta no
+puntúa, ambas notas serían 0.
+
+
+UT1 - AGENDA DE TALLERES                                     1,40 / 10
+----------------------------------------------------------------------
+Error general: en src/funciones.php, línea 85, el array_reduce de resumen()
+está sin terminar. Todas las páginas devuelven HTTP 500.
+
+B1  Normalizar la consulta                                 0,35 / 1,25
+    + q se recorta y se pasa a minúsculas.
+    + orden distingue "precio" del resto.
+    - categoria devuelve true o false en vez de foto, audio o todas.
+    - categoria y orden dan aviso si no llegan en la URL.
+    - solo no se valida y por defecto es un número, no la cadena "0".
+    - Un array en q provoca un TypeError.
+
+B2  Reglas del catálogo                                    0,60 / 3,25
+    + Estructura correcta de estado(): antes, después y plazas.
+    + diasParaCerrar() devuelve null si el taller no está abierto.
+    - Compara una fecha con un texto: todos los talleres salen Cerrado.
+    - Usa <= y >=, que excluyen el primer y el último día del plazo.
+    - format('days') no devuelve el número de días.
+    - seleccionar() no filtra ni ordena.
+
+B3  Enlaces y errores                                      0,25 / 1,75
+    + Prevé el HTTP 400 para un identificador no válido.
+    - Faltan los dos mensajes de error, el HTTP 404 y la carga del taller.
+    - Usa la fecha actual en vez del 20/01/2027.
+    - Los enlaces no conservan los filtros.
+
+B4  Resumen de la selección                                0,00 / 3,35
+    - Sin terminar. Es el origen del error de sintaxis.
+
+B5  Código del taller                                      0,20 / 0,40
+    + Recibe el prefijo y lo concatena con el ID.
+    - Añade "Código: ", que ya está en la ficha. Saldría
+      "Código: Código: T-101".
+
+
+UT2 - PRÉSTAMOS DE EQUIPO                                    3,75 / 10
+----------------------------------------------------------------------
+Error general: en src/Servicio/Opciones.php, línea 24, hay una función
+flecha con llaves y sin terminar. Fallan todos los casos de bin/examen.php.
+
+C1  Carga y contratos                                      1,00 / 1,00
+    + PSR-4, enum e interfaz correctos.
+
+M1  Las dos tarifas                                        1,60 / 2,00
+    + EquipoNormal correcto, con y sin socio.
+    + Constructor de EquipoFragil correcto.
+    - El suplemento de EquipoFragil solo se cobra a socios. Para 2
+      grabadoras sin ser socio da 2.400 en vez de 3.100.
+
+M2  Comprobar, reservar y devolver                         1,05 / 1,50
+    + Rechaza equipos retirados y conserva el estado ante un rechazo.
+    + reservar() comprueba antes de modificar.
+    - Usa >= en vez de >: no deja reservar las 6 unidades libres del 21
+      ni devolver las 2 prestadas del 23.
+
+S1  Opciones equivalentes                                  0,10 / 2,00
+    + Intenta usar array_filter.
+    - Filtra $unidades en vez de los equipos y está sin terminar.
+
+S2  Cotizar y confirmar un lote                            0,00 / 3,50
+    - Sin hacer. Lotes.php es igual que la plantilla.
+
+
+UT4 - PREFERENCIAS Y RUTAS GUARDADAS                         0,00 / 10
+----------------------------------------------------------------------
+A1  Leer la preferencia                                    0,00 / 1,50
+    - Devuelve un booleano donde se exige un string. Provoca un TypeError
+      con cualquier valor e impide mostrar el catálogo.
+
+A2  Guardar la preferencia                                 0,00 / 2,00
+    - Sin hacer.
+
+B1  Añadir una ruta al listado                             0,00 / 3,50
+    - Sin hacer.
+
+C1  Guardar el aviso                                       0,00 / 1,00
+    - Sin hacer.
+
+C2  Recuperar y retirar el aviso                           0,00 / 2,00
+    - Sin hacer.

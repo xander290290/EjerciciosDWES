@@ -1,0 +1,7 @@
+{
+    "name": "dwes/rutas-parque",
+    "autoload": {
+        "psr-4": {"Parque\\": "src/"},
+        "files": ["src/Soporte/html.php", "src/Soporte/sesion.php"]
+    }
+}

@@ -1,0 +1,6 @@
+body { font: 1rem/1.55 system-ui, sans-serif; color: #172a26; margin: 0; }
+main { max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+li { margin-bottom: .6rem; }
+li form { display: inline; margin-left: .5rem; }
+button, select { font: inherit; }
+[role=status] { padding: .5rem 1rem; background: #e0f2e9; }
