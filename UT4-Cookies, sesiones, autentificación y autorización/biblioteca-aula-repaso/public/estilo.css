@@ -9,3 +9,6 @@ button, input, select { font: inherit; padding: .28rem .55rem; }
 .libros { padding: 0; list-style: none; }
 .libros li { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; border-bottom: 1px solid #9caeb0; padding: .65rem 0; }
 .aviso { border-left: 4px solid #167c80; padding: .35rem .75rem; }
+body.oscuro { color: #f3f8fa; background: #1d2b35; }
+body.oscuro a { color: #a7eef2; }
+body.compacta .libros li { padding-block: .2rem; }

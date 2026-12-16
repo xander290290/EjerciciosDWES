@@ -79,8 +79,10 @@ function ordenarVideojuegos(array $videojuegos, string $criterio): array
             $siguiente = $videojuegos[$j + 1];
 
             if ($criterio === 'precio') {                // De menor a mayor
-                $intercambiar = $actual['precio'] > $siguiente['precio'];            } elseif ($criterio === 'puntuacion') {                // De mayor a menor
-                $intercambiar = $actual['puntuacion'] < $siguiente['puntuacion'];            } else {                // Por título, de la A a la Z
+                $intercambiar = $actual['precio'] > $siguiente['precio'];            } 
+            elseif ($criterio === 'puntuacion') {                // De mayor a menor
+                $intercambiar = $actual['puntuacion'] < $siguiente['puntuacion'];            } 
+            else {                // Por título, de la A a la Z
                 $intercambiar = normalizarTexto($actual['titulo']) > normalizarTexto($siguiente['titulo']);            }
 
             if ($intercambiar) {

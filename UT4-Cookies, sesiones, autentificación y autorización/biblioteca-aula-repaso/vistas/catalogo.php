@@ -1,5 +1,25 @@
 <?php use function App\Soporte\e; ?>
 <h2>Catálogo</h2>
+<form action="preferencias.php" method="post">
+    <label for="tema"></label>
+    <select name="tema" id="tema">
+        <option value="claro">Claro</option>
+        <option value="oscuro" <?= $tema == 'oscuro'?'selected':''?>>Oscuro</option>
+    </select>
+    <button>Guardar Tema</button>
+</form>
+<form action="preferencias.php" method="post">
+    <label for="densidad">Espaciado del catálogo</label>
+    <select name="densidad" id="densidad">
+        <option value="normal">Normal</option>
+        <option value="compacta" <?= $densidad == 'compacta'?'selected':'' ?>>Compacto</option>
+    </select>
+    <button>Guardar espaciado</button>
+</form>
+<form action="preferencias.php" method="post">
+    <button name="densidad" value="restablecer">Restablecer Espaciado</button>
+</form>
+
 <form method="get" action="index.php">
     <label for="q">Buscar por título</label>
     <input id="q" name="q" value="<?= e($q) ?>">
