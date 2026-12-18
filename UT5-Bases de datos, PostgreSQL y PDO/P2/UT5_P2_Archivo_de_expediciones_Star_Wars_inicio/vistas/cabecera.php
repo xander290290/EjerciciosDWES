@@ -10,9 +10,19 @@ $titulo = $datos['titulo'] ?? 'Archivo de Expediciones';
 $seccion = $seccion ?? '';
 $enlacesArchivo = [
     'planetas' => 'Planetas',
-    'expediciones' => 'Expediciones',
+    'bases' => 'Bases',
+    'facciones' => 'Facciones',
     'naves' => 'Naves',
+    'personajes' => 'Personajes',
+    'expediciones' => 'Expediciones',
 ];
+
+// Conserva las secciones cuya página ya existe en public.
+$enlacesArchivo = array_filter(
+    $enlacesArchivo,
+    static fn (string $ruta): bool => is_file(__DIR__ . '/../public/' . $ruta . '.php'),
+    ARRAY_FILTER_USE_KEY
+);
 ?>
 <!doctype html>
 <html lang="es">

@@ -4,52 +4,46 @@ declare(strict_types=1);
 
 namespace Archivo\Controlador;
 
-use Archivo\Repositorio\PlanetaRepository;
-use Archivo\Seguridad\Acceso;
-use Archivo\Soporte\Entrada;
-use Archivo\Soporte\Peticion;
-use Archivo\Soporte\Vista;
+use Archivo\Repositorio\BaseRepositorio;
+use Archivo\Repositorio\PlanetaRepositorio;
+use Archivo\Repositorio\Repositorio;
+use PDO;
 
-final class PlanetasControlador
+final class PlanetasControlador extends CatalogoControlador
 {
-    public function __construct(private readonly PlanetaRepository $planetas)
+    protected function seccion(): string
     {
+        return 'planetas';
     }
 
-    public function listar(string $metodo): void
+    protected function clave(): string
     {
-        if (!Acceso::exigirSesion() || !Peticion::permitir($metodo, 'GET')) {
-            return;
-        }
+        return 'planeta';
+    }
 
-        Vista::mostrar('planetas', [
+    protected function textos(): array
+    {
+        return [
             'titulo' => 'Planetas',
-            'planetas' => $this->planetas->listar(),
-        ]);
+            'alta' => 'Alta de planeta',
+            'editar' => 'Editar planeta',
+            'id_invalido' => 'El identificador del planeta no es válido.',
+            'no_existe' => 'No hay ningún planeta con ese identificador.',
+            'nombre_invalido' => 'El nombre del planeta debe tener entre 1 y 80 caracteres.',
+            'creado' => 'Planeta «%s» creado.',
+            'actualizado' => 'Planeta «%s» actualizado.',
+            'borrado' => 'Planeta borrado.',
+            'conflicto' => 'No se puede borrar el planeta porque tiene bases asociadas.',
+        ];
     }
 
-    public function mostrar(string $metodo, array $consulta): void
+    protected function repositorio(PDO $pdo): Repositorio
     {
-        if (!Acceso::exigirSesion() || !Peticion::permitir($metodo, 'GET')) {
-            return;
-        }
+        return new PlanetaRepositorio($pdo);
+    }
 
-        $id = Entrada::id($consulta['id'] ?? null);
-        if ($id === null) {
-            Vista::error(400, 'El identificador del planeta no es válido.');
-            return;
-        }
-
-        $planeta = $this->planetas->buscarPorId($id);
-        if ($planeta === null) {
-            Vista::error(404, 'No hay ningún planeta con ese identificador.');
-            return;
-        }
-
-        Vista::mostrar('planeta', [
-            'titulo' => $planeta['nombre'],
-            'planeta' => $planeta,
-            'bases' => $this->planetas->listarBases($id),
-        ]);
+    protected function datosFicha(PDO $pdo, array $fila): array
+    {
+        return ['bases' => (new BaseRepositorio($pdo))->listarPorPlaneta((int) $fila['id'])];
     }
 }

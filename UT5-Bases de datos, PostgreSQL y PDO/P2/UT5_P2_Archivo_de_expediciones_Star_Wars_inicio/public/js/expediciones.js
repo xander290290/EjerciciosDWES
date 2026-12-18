@@ -6,6 +6,7 @@ if (tripulacion) {
     const filas = tripulacion.querySelector('[data-filas]');
     const plantilla = tripulacion.querySelector('[data-fila]');
     const botonAnadir = tripulacion.querySelector('[data-anadir]');
+    const inicial = JSON.parse(tripulacion.dataset.inicial);
     let indice = 0;
 
     function actualizarBotones() {
@@ -15,13 +16,15 @@ if (tripulacion) {
         });
     }
 
-    function anadirFila(enfocar = false) {
+    function anadirFila(datos = {}, enfocar = false) {
         const copia = plantilla.content.cloneNode(true);
         const selector = copia.querySelector('select');
         const botonQuitar = copia.querySelector('[data-quitar]');
 
         copia.querySelectorAll('[data-campo]').forEach((campo) => {
             campo.name = 'tripulacion[' + indice + '][' + campo.dataset.campo + ']';
+            const valor = datos[campo.dataset.campo];
+            campo.value = typeof valor === 'string' || typeof valor === 'number' ? valor : '';
         });
         indice++;
 
@@ -38,6 +41,10 @@ if (tripulacion) {
         }
     }
 
-    botonAnadir.addEventListener('click', () => anadirFila(true));
-    anadirFila();
+    botonAnadir.addEventListener('click', () => anadirFila({}, true));
+    if (inicial.length === 0) {
+        anadirFila();
+    } else {
+        inicial.forEach((participacion) => anadirFila(participacion));
+    }
 }

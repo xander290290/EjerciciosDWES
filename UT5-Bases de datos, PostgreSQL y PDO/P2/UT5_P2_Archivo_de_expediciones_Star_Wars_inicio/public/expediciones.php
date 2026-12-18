@@ -3,10 +3,8 @@
 declare(strict_types=1);
 
 use Archivo\Controlador\ExpedicionesControlador;
-use Archivo\Repositorio\CatalogoRepository;
-use Archivo\Repositorio\ExpedicionRepository;
 
 require dirname(__DIR__) . '/config/arranque.php';
-$pdo = require dirname(__DIR__) . '/config/conexion.php';
+$factoria = require dirname(__DIR__) . '/config/factoria.php';
 
-(new ExpedicionesControlador(new ExpedicionRepository($pdo), new CatalogoRepository($pdo)))->listar($_SERVER['REQUEST_METHOD'], $_GET);
+(new ExpedicionesControlador($factoria))->mostrar($_SERVER['REQUEST_METHOD'], $_GET, $_POST);

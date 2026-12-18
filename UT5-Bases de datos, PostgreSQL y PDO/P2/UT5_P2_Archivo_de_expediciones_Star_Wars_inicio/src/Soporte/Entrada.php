@@ -4,23 +4,26 @@ declare(strict_types=1);
 
 namespace Archivo\Soporte;
 
+use DateTimeImmutable;
+
 final class Entrada
 {
     public const MAX_ID = 2147483647;
-
     public const MAX_TEXTO = 80;
 
     public static function id(mixed $valor): ?int
     {
-        if (!is_string($valor) && !is_int($valor)) {
+        if (is_int($valor)) {
+            return $valor >= 1 && $valor <= self::MAX_ID ? $valor : null;
+        }
+
+        if (!is_string($valor) || preg_match('/^[1-9][0-9]{0,9}$/', $valor) !== 1) {
             return null;
         }
 
-        $id = filter_var($valor, FILTER_VALIDATE_INT, [
-            'options' => ['min_range' => 1, 'max_range' => self::MAX_ID],
-        ]);
+        $id = (int) $valor;
 
-        return $id === false ? null : $id;
+        return $id <= self::MAX_ID ? $id : null;
     }
 
     public static function texto(mixed $valor): ?string
@@ -37,11 +40,11 @@ final class Entrada
 
     public static function fecha(mixed $valor): ?string
     {
-        if (!is_string($valor)) {
+        if (!is_string($valor) || preg_match('/^\d{4}-\d{2}-\d{2}$/', $valor) !== 1) {
             return null;
         }
 
-        $fecha = \DateTimeImmutable::createFromFormat('!Y-m-d', $valor);
+        $fecha = DateTimeImmutable::createFromFormat('!Y-m-d', $valor);
 
         return $fecha !== false && $fecha->format('Y-m-d') === $valor ? $valor : null;
     }

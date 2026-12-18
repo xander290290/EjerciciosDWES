@@ -2,9 +2,10 @@
 
 use function Archivo\Soporte\h;
 
-// $personajes contiene filas con las claves id y nombre.
+// $personajes contiene filas con id y nombre. $participaciones contiene las filas de edición.
+$inicial = json_encode(array_values($participaciones ?? []), JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
 ?>
-<fieldset data-tripulacion>
+<fieldset data-tripulacion data-inicial="<?= h($inicial) ?>">
     <legend>Tripulación</legend>
     <div data-filas></div>
     <template data-fila>

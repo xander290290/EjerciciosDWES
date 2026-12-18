@@ -2,19 +2,19 @@ services:
   postgres:
     image: postgres:18
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: "${DB_NAME:?Falta DB_NAME}"
+      POSTGRES_USER: "${DB_USER:?Falta DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD:?Falta DB_PASSWORD}"
     ports:
-      - "127.0.0.1:${POSTGRES_HOST_PORT:-5546}:${POSTGRES_PORT}"
+      - "127.0.0.1:${DB_PORT:?Falta DB_PORT}:5432"
     volumes:
-      - datos_archivo_expediciones:/var/lib/postgresql
+      - datos_archivo_expediciones_crud:/var/lib/postgresql
       - ./database/inicio:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "archivo", "-d", "archivo_expediciones"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "${DB_USER:?Falta DB_USER}", "-d", "${DB_NAME:?Falta DB_NAME}"]
       interval: 3s
       timeout: 3s
       retries: 20
 
 volumes:
-  datos_archivo_expediciones:
+  datos_archivo_expediciones_crud:
